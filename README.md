@@ -19,9 +19,9 @@ A MERN Stack-based Hostel Management System that helps administrators manage stu
 - **Database:** MongoDB
 - **Tools:** Visual Studio Code, Postman / Thunder Client, Git, GitHub
 
-## Project Repository
+## GitHub Repository
 
-GitHub: https://github.com/manushajalike/hostel_managment_system
+[Hostel Management System](https://github.com/manushajalike/hostel_managment_system)
 
 ## Project Structure
 
@@ -41,8 +41,7 @@ hostel-management-system/
 ├── screenshots/
 │   ├── dashboard.png
 │   ├── students.png
-│   ├── add-student.png
-│   └── fees.png
+│   └── add-student.png
 │
 ├── .gitignore
 └── README.md
@@ -77,7 +76,7 @@ MONGO_URI=your_mongodb_connection_string
 PORT=5000
 ```
 
-Use the exact environment variable names expected by the backend application. Do not upload your `.env` file to GitHub.
+Use the exact environment variable names expected by your backend code. Do not upload your `.env` file to GitHub.
 
 ### 4. Start the Backend
 
@@ -160,12 +159,6 @@ Code0 was used in Visual Studio Code to understand, analyze, and improve the Hos
 
 ![Add Student](screenshots/add-student.png)
 
-### Fee Management
-
-![Fee Management](screenshots/fees.png)
-
 ## Author
 
 Developed as a MERN Stack project.
-Manusha
-https://github.com/manushajalike/hostel_managment_system
