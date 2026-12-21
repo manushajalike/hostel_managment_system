@@ -11,7 +11,11 @@ const studentSchema = new mongoose.Schema(
     phone: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      match: [
+        /^[6-9]\d{9}$/,
+        "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9."
+      ]
     },
     course: {
       type: String,

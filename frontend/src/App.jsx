@@ -13,6 +13,45 @@ const emptyForm = {
   paidFees: ""
 };
 
+function validateStudentForm(form) {
+  const requiredFields = [
+    ["name", "Student name"],
+    ["phone", "Phone number"],
+    ["course", "Course"],
+    ["roomNumber", "Room number"]
+  ];
+
+  for (const [field, label] of requiredFields) {
+    if (!String(form[field] || "").trim()) {
+      return `${label} is required.`;
+    }
+  }
+
+  if (!/^[6-9]\d{9}$/.test(form.phone.trim())) {
+    return "Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.";
+  }
+
+  const totalFeesInput = String(form.totalFees ?? "").trim();
+  const paidFeesInput = String(form.paidFees ?? "").trim();
+  if (!totalFeesInput || !paidFeesInput) {
+    return "Enter both total fees and paid fees.";
+  }
+
+  const totalFees = Number(totalFeesInput);
+  const paidFees = Number(paidFeesInput);
+  if (!Number.isFinite(totalFees) || !Number.isFinite(paidFees)) {
+    return "Enter valid numbers for total fees and paid fees.";
+  }
+  if (totalFees < 0 || paidFees < 0) {
+    return "Fees cannot be negative.";
+  }
+  if (paidFees > totalFees) {
+    return "Paid fees cannot exceed total fees.";
+  }
+
+  return null;
+}
+
 const money = (value) =>
   "₹" + Number(value || 0).toLocaleString("en-IN");
 
@@ -101,8 +140,9 @@ export default function App() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (Number(form.paidFees) > Number(form.totalFees)) {
-      setMessage("Paid fees cannot exceed total fees.");
+    const validationMessage = validateStudentForm(form);
+    if (validationMessage) {
+      setMessage(validationMessage);
       return;
     }
 
@@ -114,8 +154,12 @@ export default function App() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...form,
-            totalFees: Number(form.totalFees),
-            paidFees: Number(form.paidFees)
+            name: form.name.trim(),
+            phone: form.phone.trim(),
+            course: form.course.trim(),
+            roomNumber: form.roomNumber.trim(),
+            totalFees: Number(form.totalFees.trim()),
+            paidFees: Number(form.paidFees.trim())
           })
         }
       );
@@ -449,7 +493,7 @@ export default function App() {
                 onClick={() => setShowForm(false)}>×</button>
             </div>
 
-            <form onSubmit={handleSubmit} className="modal-form">
+            <form onSubmit={handleSubmit} className="modal-form" noValidate>
 
               <label>Student Name
                 <input name="name" value={form.name}
@@ -457,8 +501,9 @@ export default function App() {
               </label>
 
               <label>Phone Number
-                <input name="phone" value={form.phone}
-                  onChange={handleChange} required placeholder="Phone number" />
+                <input type="tel" name="phone" value={form.phone}
+                  onChange={handleChange} required maxLength={10}
+                  inputMode="numeric" placeholder="10-digit mobile number" />
               </label>
 
               <label>Course

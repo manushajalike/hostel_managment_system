@@ -93,3 +93,19 @@ MongoDB is used to store student information and hostel fee details.
 ## Author
 
 Developed as a MERN Stack project.
+
+
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Student Management
+![Student Management](screenshots/students.png)
+
+### Add Student
+![Add Student](screenshots/add-student.png)
+
+### Fee Management
+![Fee Management](screenshots/fees.png)
