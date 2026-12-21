@@ -132,3 +132,11 @@ Code0 was used in Visual Studio Code to understand, analyze, and improve the Hos
 
 #Author
 
+
+**Manusha**
+
+- GitHub Profile: [github.com/manushajalike](https://github.com/manushajalike)
+- Project Repository: [Hostel Management System](https://github.com/manushajalike/hostel_managment_system)
+
+Developed as a MERN Stack project.
+
