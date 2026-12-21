@@ -90,11 +90,30 @@ Open the local URL displayed by Vite in your browser.
 
 MongoDB is used to store student information and hostel fee details.
 
-## Author
+## Code0 VS Code Extension Activities
 
-Developed as a MERN Stack project.
+Code0 was used in Visual Studio Code to understand, analyze, and improve the Hostel Management System.
 
+### Activity 1: Project Architecture Analysis
+- Used Code0 to understand the overall MERN stack architecture.
+- Analyzed the connection between React frontend, Express backend, and MongoDB database.
+- Identified the important frontend, backend, route, and model files.
 
+### Activity 2: Student Registration Flow Analysis
+- Used Code0 to trace the student registration process.
+- Analyzed how form data is submitted from React to the Express API.
+- Understood backend validation and how student details are stored using Mongoose in MongoDB.
+
+### Activity 3: Student Registration Validation Improvement
+- Used Code0 to improve student registration validation.
+- Added validation for required fields and a 10-digit Indian mobile number.
+- Improved input trimming and error messages.
+- Updated frontend and backend validation logic.
+
+### Independent Verification
+- Successfully completed the frontend production build using `npm run build`.
+- Checked backend JavaScript syntax using `node --check`.
+- Reviewed the modified files and committed the changes to GitHub.
 
 ## Application Screenshots
 
@@ -109,3 +128,7 @@ Developed as a MERN Stack project.
 
 ### Fee Management
 ![Fee Management](screenshots/fees.png)
+
+
+#Author
+
