@@ -146,19 +146,17 @@ Code0 was used in Visual Studio Code to understand, analyze, and improve the Hos
 - Committed and pushed the Code0 changes to GitHub.
 
 ## Application Screenshots
-
 ### Dashboard
-
-![Hostel Management Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 
 ### Student Management
-
 ![Student Management](screenshots/students.png)
 
 ### Add Student
-
 ![Add Student](screenshots/add-student.png)
 
+### Fee Management
+![Fee Management](screenshots/fees.png)
 ## Author
 
 Developed as a MERN Stack project.
